@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Wood-inspired color palette */
+    --background: 40 33% 98%;
+    --foreground: 25 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 12%;
+
+    /* Warm amber/brown primary */
+    --primary: 25 75% 35%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 35 15% 94%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 35 40% 88%;
+    --accent-foreground: 25 30% 15%;
+
+    /* Semantic colors */
+    --success: 142 70% 35%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 25 30% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 25 75% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 25 30% 12%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 35 80% 55%;
+    --sidebar-primary-foreground: 25 30% 10%;
+    --sidebar-accent: 25 25% 20%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 25 20% 20%;
+    --sidebar-ring: 35 80% 55%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 75% 35%), hsl(35 70% 45%));
+    --gradient-success: linear-gradient(135deg, hsl(142 70% 35%), hsl(152 65% 40%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 51%), hsl(10 70% 55%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(35 20% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-card: 0 4px 20px -2px rgb(139 90 43 / 0.08);
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 25 20% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 35 80% 55%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 25 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 10% 55%;
+
+    --accent: 25 20% 22%;
+    --accent-foreground: 40 20% 95%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 35 80% 55%;
+
+    --sidebar-background: 25 25% 6%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 35 80% 55%;
+    --sidebar-primary-foreground: 25 30% 10%;
+    --sidebar-accent: 25 20% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 25 15% 15%;
+    --sidebar-ring: 35 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-card rounded-xl p-5 shadow-card border border-border/50 transition-all duration-200 hover:shadow-lg;
+  }
+
+  .stat-card-success {
+    @apply bg-gradient-to-br from-success/10 to-success/5 border-success/20;
+  }
+
+  .stat-card-danger {
+    @apply bg-gradient-to-br from-destructive/10 to-destructive/5 border-destructive/20;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-badge-success {
+    @apply bg-success/15 text-success;
+  }
+
+  .status-badge-danger {
+    @apply bg-destructive/15 text-destructive;
+  }
+
+  .status-badge-warning {
+    @apply bg-warning/15 text-warning-foreground;
+  }
+
+  .status-badge-neutral {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .input-error {
+    @apply border-destructive ring-destructive/20;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-200;
+  }
+
+  .nav-item-active {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground font-medium;
+  }
+
+  .page-header {
+    @apply text-2xl font-bold text-foreground;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
